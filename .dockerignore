@@ -1,0 +1,13 @@
+**/.git
+**/.github
+**/_build*
+**/build
+**/_out_*
+**/.vs
+**/.vscode
+**/.idea
+**/node_modules
+**/*.zip
+**/*.msi
+**/*.7z
+**/*.exe

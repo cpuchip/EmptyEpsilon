@@ -1,0 +1,23 @@
+# syntax=docker/dockerfile:1
+
+FROM ubuntu:22.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update -qq \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        cmake \
+        git \
+        mingw-w64 \
+        ninja-build \
+        p7zip-full \
+        python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY docker/entrypoint-win-cross.sh /usr/local/bin/ee-build-win-cross
+RUN chmod +x /usr/local/bin/ee-build-win-cross
+
+WORKDIR /work
+ENTRYPOINT ["/usr/local/bin/ee-build-win-cross"]

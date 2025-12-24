@@ -20,6 +20,29 @@ EmptyEpsilon settings are stored in an `options.ini` file located in either the 
 
 See this repository's wiki for guidance on [building EmptyEpsilon from source](https://github.com/daid/EmptyEpsilon/wiki/Build). Several Build subpages on the wiki provide steps for building on specific operating systems, distributions, or hardware.
 
+#### Build using Docker (no local toolchain)
+
+If you have Docker Desktop installed, you can build release artifacts inside containers and get the resulting files on your machine (no local compiler toolchain required).
+
+##### Windows ZIP (cross-compile)
+
+This mirrors the CI "Windows (Cross-Compile)" workflow and writes a runnable Windows ZIP artifact.
+
+
+- PowerShell (recommended on Windows): `./docker/build-win-cross.ps1 -OutDir ./_out_win32`
+- Bash (Git Bash / WSL): `./docker/build-win-cross.sh ./_out_win32`
+
+The output ZIP will be written to `./_out_win32/` as `Win32_EmptyEpsilon_EE-YYYY.MM.DD.zip`.
+
+##### Linux DEB
+
+This builds a Linux `.deb` package.
+
+- PowerShell (works on Windows with Docker Desktop): `./docker/build-linux.ps1 -OutDir ./_out_linux`
+- Bash: `./docker/build-linux.sh ./_out_linux`
+
+The output package will be written to `./_out_linux/` as `Linux_EmptyEpsilon_EE-YYYY.MM.DD.deb`.
+
 ## Community
 
 For information on EmptyEpsilon's Discord and forums communities, and regularly planned hosted game sessions, see the [EmptyEpsilon website](https://daid.github.io/EmptyEpsilon/#tabs=6). If you run public EmptyEpsilon games or use it in your gaming projects, [file an issue](https://github.com/daid/EmptyEpsilon/issues) to request to be added to that page.

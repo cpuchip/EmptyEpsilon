@@ -59,6 +59,12 @@ if((CMAKE_GENERATOR MATCHES "Ninja") AND (CMAKE_CXX_COMPILER_ID MATCHES "GNU"))
     add_compile_options (-fdiagnostics-color)
 endif()
 
+# MinGW (cross-)builds can hit COFF section limits for large translation units.
+# This allows "big" object files and fixes errors like: "too many sections" / "file too big".
+if(MINGW)
+  add_compile_options(-Wa,-mbig-obj)
+endif()
+
 # Dependencies
 
 # SeriousProton
